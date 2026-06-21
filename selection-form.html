@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexshade E-Sport Registration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron',sans-serif;
+}
+
+body{
+    background:#050816;
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+    padding:40px 20px;
+}
+
+/* Background Animation */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle,#00ffe033 2px,transparent 2px);
+    background-size:40px 40px;
+    animation:bgMove 15s linear infinite;
+    z-index:-1;
+}
+
+@keyframes bgMove{
+    0%{transform:translate(0,0);}
+    100%{transform:translate(-200px,-200px);}
+}
+
+/* Container */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    background:rgba(10,15,30,0.92);
+    border:2px solid #00ffe0;
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 0 30px #00ffe055;
+}
+
+.title{
+    text-align:center;
+    color:#00ffe0;
+    font-size:42px;
+    margin-bottom:10px;
+    text-shadow:0 0 15px #00ffe0;
+}
+
+.subtitle{
+    text-align:center;
+    color:#bbb;
+    margin-bottom:35px;
+}
+
+/* Form Grid */
+
+form{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:22px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:8px;
+    color:#00ffe0;
+    font-size:13px;
+}
+
+input,
+select,
+textarea{
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    background:#111827;
+    color:white;
+    border:1px solid #00ffe055;
+    transition:0.3s;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#00ffe0;
+    box-shadow:0 0 15px #00ffe088;
+    transform:scale(1.02);
+}
+
+.full{
+    grid-column:1 / -1;
+}
+
+/* Button */
+
+.btn{
+    grid-column:1 / -1;
+    padding:18px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(90deg,#00ffe0,#00bfff);
+    color:black;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 25px #00ffe0;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#777;
+    font-size:12px;
+}
+
+/* Mobile */
+
+@media(max-width:700px){
+
+    .container{
+        padding:25px;
+    }
+
+    .title{
+        font-size:28px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="title">NEXSHADE E-SPORT</h1>
+    <p class="subtitle">FREE FIRE PLAYER REGISTRATION FORM</p>
+
+    <!-- EMAIL FORM -->
+    <form action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="ce9f6869-3114-4694-a3c5-6af253200fe8">
+  
+
+
+        <!-- Disable Captcha -->
+        <input type="hidden" name="_captcha" value="false">
+
+        <!-- Email Subject -->
+        <input type="hidden" name="_subject" value="New Nexshade Player Registration">
+
+        <!-- Success Page -->
+        <input type="hidden" name="_next" value="https://google.com">
+
+        <div class="form-group">
+            <label>Player Real Name</label>
+            <input type="text" name="Real Name" required>
+        </div>
+
+        <div class="form-group">
+            <label>In Game Name (IGN)</label>
+            <input type="text" name="IGN" required>
+        </div>
+
+        <div class="form-group">
+            <label>Free Fire UID</label>
+            <input type="number" name="UID" required>
+        </div>
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="Age">
+        </div>
+
+        <div class="form-group">
+            <label>Country</label>
+            <input type="text" name="Country">
+        </div>
+
+        <div class="form-group">
+            <label>State / City</label>
+            <input type="text" name="City">
+        </div>
+
+        <div class="form-group">
+            <label>WhatsApp Number</label>
+            <input type="tel" name="WhatsApp">
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="Player Email">
+        </div>
+
+        <div class="form-group">
+            <label>Main Role</label>
+            <select name="Role">
+                <option>Rusher</option>
+                <option>Sniper</option>
+                <option>Support</option>
+                <option>IGL</option>
+                <option>All Rounder</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Current Rank</label>
+            <select name="Rank">
+                <option>Grandmaster</option>
+                <option>Heroic</option>
+                <option>Diamond</option>
+                <option>Platinum</option>
+                <option>Gold</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Device Used</label>
+            <select name="Device">
+                <option>iPhone</option>
+                <option>Android</option>
+                <option>iPad</option>
+                <option>Emulator</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Internet Ping</label>
+            <input type="text" name="Ping">
+        </div>
+
+        <div class="form-group">
+            <label>Previous Team</label>
+            <input type="text" name="Previous Team">
+        </div>
+
+        <div class="form-group">
+            <label>Tournament Experience</label>
+            <select name="Experience">
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Professional</option>
+            </select>
+        </div>
+
+        <div class="form-group full">
+            <label>Achievements</label>
+            <textarea name="Achievements"></textarea>
+        </div>
+
+        <div class="form-group full">
+            <label>Why Should We Select You?</label>
+            <textarea name="Why Select"></textarea>
+        </div>
+
+        <button type="submit" class="btn">
+            JOIN NEXSHADE E-SPORT
+        </button>
+
+    </form>
+
+    <div class="footer">
+        © 2026 Nexshade E-Sport | Free Fire Tournament
+    </div>
+
+</div>
+
+</body>
+</html>

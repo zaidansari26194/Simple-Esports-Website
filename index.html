@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexshade E-Sport</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+body::before{
+    content:'';
+    position:fixed;
+    top:0;
+    left:0;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle,#a855f722 2px,transparent 2px);
+    background-size:40px 40px;
+    animation:bgMove 18s linear infinite;
+    z-index:-1;
+}
+
+@keyframes bgMove{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(-200px,-200px);
+    }
+}
+
+/* Navbar */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(5,8,22,0.92);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+    border-bottom:1px solid #a855f744;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#ffffff;
+    font-size:28px;
+    font-weight:900;
+    text-shadow:0 0 15px #a855f7;
+}
+
+.logo img{
+    width:65px;
+    height:65px;
+    object-fit:cover;
+    border-radius:50%;
+    border:2px solid #a855f7;
+    box-shadow:0 0 20px #a855f7;
+    animation:logoGlow 2s infinite alternate;
+}
+
+@keyframes logoGlow{
+
+    from{
+        box-shadow:0 0 10px #a855f7;
+    }
+
+    to{
+        box-shadow:0 0 30px #a855f7;
+    }
+
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+    font-size:14px;
+}
+
+nav ul li a:hover{
+    color:#c084fc;
+}
+
+/* Hero Section */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:140px 20px 80px;
+}
+
+.hero-content{
+    max-width:950px;
+}
+
+.hero-logo{
+    width:220px;
+    margin-bottom:25px;
+    filter:drop-shadow(0 0 25px #a855f7);
+    animation:floatLogo 3s ease-in-out infinite;
+}
+
+@keyframes floatLogo{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+.hero h1{
+    font-size:78px;
+    color:white;
+    text-shadow:0 0 25px #a855f7;
+    margin-bottom:20px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #a855f7;
+    }
+    to{
+        text-shadow:0 0 35px #a855f7;
+    }
+}
+
+.hero p{
+    color:#d1d5db;
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+/* Buttons */
+
+.btn{
+    display:inline-block;
+    padding:16px 35px;
+    border-radius:15px;
+    background:linear-gradient(90deg,#a855f7,#7c3aed);
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+    margin:10px;
+    box-shadow:0 0 20px #a855f744;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 30px #a855f7;
+}
+
+/* Sections */
+
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    color:white;
+    font-size:42px;
+    margin-bottom:60px;
+    text-shadow:0 0 15px #a855f7;
+}
+
+/* About */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:#0f172a;
+    border:1px solid #a855f744;
+    border-radius:25px;
+    padding:35px;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#a855f7;
+    box-shadow:0 0 25px #a855f755;
+}
+
+.card h3{
+    color:#c084fc;
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.card p{
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+/* Team */
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.player-card{
+    background:#0f172a;
+    border-radius:25px;
+    overflow:hidden;
+    text-align:center;
+    border:1px solid #a855f744;
+    transition:0.4s;
+}
+
+.player-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px #a855f755;
+}
+
+.player-img{
+    height:280px;
+    background:linear-gradient(135deg,#a855f7,#7c3aed);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:80px;
+    color:white;
+    font-weight:900;
+}
+
+.player-info{
+    padding:25px;
+}
+
+.player-info h3{
+    color:#c084fc;
+    margin-bottom:8px;
+}
+
+.player-info p{
+    color:#94a3b8;
+}
+
+/* Stats */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.stat-box{
+    background:#0f172a;
+    border-radius:20px;
+    text-align:center;
+    padding:35px;
+    border:1px solid #a855f744;
+    transition:0.4s;
+}
+
+.stat-box:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px #a855f755;
+}
+
+.stat-box h2{
+    color:#c084fc;
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.stat-box p{
+    color:#cbd5e1;
+}
+
+/* Contact */
+
+.contact-box{
+    max-width:700px;
+    margin:auto;
+    background:#0f172a;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    border:1px solid #a855f744;
+}
+
+.contact-box p{
+    color:#cbd5e1;
+    margin:15px 0;
+    line-height:1.8;
+}
+
+.socials{
+    margin-top:25px;
+}
+
+.socials a{
+    display:inline-block;
+    margin:10px;
+    padding:14px 24px;
+    border-radius:12px;
+    background:#111827;
+    color:#c084fc;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    background:#a855f7;
+    color:white;
+}
+
+/* Footer */
+
+footer{
+    padding:25px;
+    text-align:center;
+    color:#94a3b8;
+    border-top:1px solid #a855f722;
+}
+
+/* Mobile */
+
+@media(max-width:800px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .hero-logo{
+        width:150px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav>
+
+    <div class="logo">
+
+        <img src="logo.png" alt="Nexshade Logo">
+
+        <span>NEXSHADE</span>
+
+    </div>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#stats">Stats</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <img src="logo.png" class="hero-logo" alt="Nexshade Logo">
+
+        <h1>NEXSHADE E-SPORT</h1>
+
+        <p>
+            We are a professional Free Fire esports team focused on domination,
+            strategy, teamwork, and tournament victories. Join Nexshade E-Sport
+            and become part of the next generation of competitive gaming.
+        </p>
+
+        <a href="#team" class="btn">
+            MEET OUR TEAM
+        </a>
+
+        <a href="selection-form.html" target="_blank" class="btn">
+            JOIN US
+        </a>
+
+    </div>
+
+</section>
+
+<!-- About -->
+
+<section id="about">
+
+    <h2 class="section-title">
+        ABOUT US
+    </h2>
+
+    <div class="about-grid">
+
+        <div class="card">
+
+            <h3>🔥 Our Mission</h3>
+
+            <p>
+                Nexshade E-Sport was built to dominate Free Fire tournaments
+                and create a strong gaming community.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>⚡ Professional Gameplay</h3>
+
+            <p>
+                Our players focus on strategy, communication,
+                aggressive gameplay, and consistent improvement.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>🏆 Tournament Focus</h3>
+
+            <p>
+                We participate in scrims, custom rooms,
+                and professional esports competitions.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Team -->
+
+<section id="team">
+
+    <h2 class="section-title">
+        OUR PLAYERS
+    </h2>
+
+    <div class="team-grid">
+
+        <div class="player-card">
+
+            <div class="player-img">N</div>
+
+            <div class="player-info">
+
+                <h3>NexLeader</h3>
+                <p>IGL / Team Captain</p>
+
+            </div>
+
+        </div>
+
+        <div class="player-card">
+
+            <div class="player-img">X</div>
+
+            <div class="player-info">
+
+                <h3>ShadowRush</h3>
+                <p>Rusher</p>
+
+            </div>
+
+        </div>
+
+        <div class="player-card">
+
+            <div class="player-img">E</div>
+
+            <div class="player-info">
+
+                <h3>DeadShot</h3>
+                <p>Sniper</p>
+
+            </div>
+
+        </div>
+
+        <div class="player-card">
+
+            <div class="player-img">S</div>
+
+            <div class="player-info">
+
+                <h3>StormX</h3>
+                <p>Support Player</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Stats -->
+
+<section id="stats">
+
+    <h2 class="section-title">
+        TEAM STATS
+    </h2>
+
+    <div class="stats">
+
+        <div class="stat-box">
+
+            <h2>50+</h2>
+            <p>Tournaments Played</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>20+</h2>
+            <p>Trophies Won</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>100K+</h2>
+            <p>Community Reach</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>24/7</h2>
+            <p>Grinding For Victory</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+
+    <h2 class="section-title">
+        CONTACT US
+    </h2>
+
+    <div class="contact-box">
+
+        <p>
+            Want to join Nexshade E-Sport or collaborate with us?
+            Reach out through our social platforms.
+        </p>
+
+        <p>
+            Email: nexshadeesport@gmail.com
+        </p>
+
+        <div class="socials">
+
+            <a href="https://www.instagram.com/nexshadeesports" target="_blank">Instagram</a>
+            <a href="https://www.youtube.com/channel/UCUtFdCxABOK_6H-Ge1hIuwA" target="_blank">YouTube</a>
+            <a href="https://discord.gg/tYEa96B3a" target="_blank">Discord</a>
+            <a href="https://wa.me/917895979243" target="_blank">WhatsApp</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+    © 2026 Nexshade E-Sport | Built For Competitive Gaming
+
+</footer>
+
+</body>
+</html>
